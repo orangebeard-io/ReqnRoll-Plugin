@@ -44,7 +44,7 @@ Version 3.x.x plugin is compatible with ReqnRoll 3.x only. If you are on Reqnrol
     "url": "https://my.orangebeard.app/",
     "project": "MY_PROJECT_NAME",
     "authentication": {
-      "accessToken": "MY_AUTH_TOKEN"
+      "accessToken": "obp_YOUR_TOKEN"
     }
   },
   "testSet": {
@@ -55,6 +55,8 @@ Version 3.x.x plugin is compatible with ReqnRoll 3.x only. If you are on Reqnrol
 }
 
 ```
+
+The access token is a personal access token with the `Listener` scope (`obp_...`). A listener token (UUID) still works, but is deprecated and stops working on 1 April 2027.
 
 Now run your test as you normally do and see the results find their way to Orangebeard!
 

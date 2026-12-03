@@ -13,13 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           # We need to fetch all history and branches for the version bump
           fetch-depth: 0
 
       - name: Setup .NET
-        uses: actions/setup-dotnet@v4
+        uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '8.0.x'
 
@@ -50,7 +50,7 @@ jobs:
         run: dotnet nuget push "./packages/*.nupkg" --api-key ${{ steps.nuget_login.outputs.NUGET_API_KEY }} --source "https://api.nuget.org/v3/index.json"
 
       - name: Create Release and Tag
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.get_version.outputs.version }}
           name: "Release v${{ steps.get_version.outputs.version }}"
@@ -61,7 +61,7 @@ jobs:
 
       - name: Bump patch version
         id: bump_version
-        uses: vers-one/dotnet-project-version-updater@v1.7
+        uses: vers-one/dotnet-project-version-updater@v1.8
         with:
           file: "src/Orangebeard.ReqnrollPlugin/Orangebeard.ReqnrollPlugin.csproj"
           version: bump-build 
